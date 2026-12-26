@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Семейный Отпуск | Dead Tape</title>
+<meta name="description" content="Хоррор от первого лица про ночную дорогу в метель. Ты едешь к семье, а в лесу не спит медведь.">
+<meta name="theme-color" content="#131823">
+<meta property="og:title" content="Семейный Отпуск"><meta property="og:site_name" content="Dead Tape"><meta property="og:type" content="website"><meta property="og:image" content="https://deadtape.github.io/img/poster.jpg">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ptnarrow-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<canvas id="forest" aria-hidden="true"></canvas>
+<a class="skip" href="#ride" data-t="skip">К описанию игры</a>
+
+<header class="bar">
+  <a class="brand" href="#top" lang="en">Dead Tape</a>
+  <p class="plate"><i class="rec" aria-hidden="true"></i><span data-t="place">Зимний лес</span> · <span id="clock">23:42</span></p>
+  <p class="plate charge" id="charge"><span data-t="charge">Заряд</span> <b id="pct">23%</b><i class="cell" aria-hidden="true"><i></i></i></p>
+  <div class="tools">
+    <button class="plate" id="sound" aria-pressed="false" data-t="soundOff">Включить звук</button>
+    <button class="plate" id="lang" lang="en">English</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top" data-z="0 5" data-pitch-tall="-.21">
+    <div class="hold">
+      <h1><canvas id="title" role="img" aria-label="Семейный Отпуск"></canvas><noscript><img src="img/title_ru.webp" alt="Семейный Отпуск" style="width:min(40rem,90%)"></noscript></h1>
+      <noscript><style>#title,.acts,.tools,.keys,.tapes{display:none!important}body::before{opacity:1!important}</style><p><a href="video/trailer.mp4">Трейлер / Trailer</a> (кровь, рёв, помехи / blood, roaring, static)</p></noscript>
+      <div class="intro" id="intro">
+        <p class="lead" data-t="lead">Хоррор от первого лица про ночную дорогу в метель. Ты едешь к семье, а в лесу не спит медведь.</p>
+        <p class="acts"><button class="go" data-trailer data-t="watch">Смотреть трейлер</button></p>
+        <p class="small" data-t="status">Игра в разработке. Сначала выйдет на Mac, потом на Android.</p>
+      </div>
+      <div class="found" id="found" hidden tabindex="-1">
+        <h2 data-t="foundH">Вот он</h2>
+        <p data-t="foundP">В игре так же. После смерти перематываешь запись своей поездки, находишь его раньше, чем он тебя, и получаешь подсказку, как выжить.</p>
+        <p class="acts"><button class="go" data-trailer data-t="watch">Смотреть трейлер</button></p>
+      </div>
+    </div>
+    <p class="plate hint" id="hint" role="status" hidden data-t="hint">Найди медведя и нажми на него</p>
+    <button class="spot" id="spot" aria-label="Медведь среди ёлок" data-a="spot"><svg viewBox="0 0 200 200" aria-hidden="true"><path pathLength="1" d="M104 14C52 10 14 48 16 102c2 50 40 84 88 82 50-2 84-38 80-90C180 44 140 8 86 20 60 26 38 42 28 62"/></svg></button>
+  </section>
+
+  <section id="ride" data-z="38 47" data-pitch-tall="-.16">
+    <div class="hold"><div class="text">
+      <h2 data-t="rideH">Доехать до дома у озера раньше рассвета</h2>
+      <p data-t="rideP1">Дорога расходится, и на каждой ветке он ведёт себя по-своему: ждёт, догоняет или просто стоит и смотрит. Его приманивают свет, мотор и шаги.</p>
+      <p data-t="rideP2">Когда лес вдруг замолкает, он уже близко. А если поехать той же дорогой второй раз, он будет ждать в другом месте.</p>
+    </div></div>
+  </section>
+
+  <section id="radio" data-z="72 77" data-cab="1">
+    <div class="hold low"><div class="set">
+      <div class="say">
+        <h2 data-t="radioH">По радио говорит мама. Иногда это уже не она</h2>
+        <p class="sub" id="radioSub" role="status" data-t="radioP">На семейной волне она подсказывает, как выжить. На той же частоте говорит и он.</p>
+      </div>
+      <div class="dial" aria-hidden="true"><i class="needle" id="needle"></i><span style="--f:88">88</span><span style="--f:92">92</span><span style="--f:96">96</span><span style="--f:100">100</span><span style="--f:104">104</span><span style="--f:108">108</span></div>
+      <div class="keys">
+        <button class="key" id="kNorth" aria-pressed="false"><b>101,7</b> <span data-t="north">Северное радио</span></button>
+        <button class="key" id="kHome" aria-pressed="false"><b>94,9</b> <span data-t="home">Семейная волна</span></button>
+        <div class="ask" id="ask" hidden><span data-t="who">Кто это был?</span> <button class="key" id="isMom" data-t="mom">Мама</button> <button class="key" id="notMom" data-t="notMom">Не мама</button></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="tapes" data-z="119.6 120.5" data-side="1.0" data-yaw=".40" data-yaw-tall=".67" data-pitch-tall="-.20">
+    <div class="hold"><div class="text">
+      <h2 data-t="tapesH">Видишь на обочине включённый телевизор? Не выходи из машины</h2>
+      <p data-t="tapesP">Так просит диктор. Но на телевизоре можно посмотреть кассеты тех, кто ехал здесь до тебя.</p>
+      <div class="tapes" role="group" data-a="tapesA" aria-label="Кассеты">
+        <button class="tape" data-tape="0"><span data-t="tape">Кассета</span> 1<small>23.12, 21:07</small></button>
+        <button class="tape" data-tape="1"><span data-t="tape">Кассета</span> 2<small>21.12, 03:40</small></button>
+        <button class="tape" data-tape="2"><span data-t="tape">Кассета</span> 3<small>22.12, 22:58</small></button>
+        <button class="tape" data-tape="3"><span data-t="tape">Кассета</span> 4<small>23.12, 23:15</small></button>
+      </div>
+      <p class="sub" id="tapeSub" role="status"></p>
+    </div></div>
+  </section>
+
+  <section id="notes" data-z="148 154" data-yaw="-.04">
+    <div class="hold"><div class="text">
+      <h2 data-t="notesH">Он может писать тебе на компьютер. Если разрешишь</h2>
+      <p data-t="notesP">Перед игрой ты сам выбираешь, где медведю можно оставлять записки. Он создаёт только новые файлы, не больше двенадцати, и не трогает твои.</p>
+      <fieldset class="where"><legend data-t="where">Где ему можно оставлять файлы?</legend>
+        <label><input type="radio" name="where" value="3" checked><span data-t="wAll">Весь ПК</span></label>
+        <label><input type="radio" name="where" value="2"><span data-t="wDesk">Рабочий стол</span></label>
+        <label><input type="radio" name="where" value="1"><span data-t="wDir">Своя папка</span></label>
+        <label><input type="radio" name="where" value="0"><span data-t="wNo">Нельзя</span></label>
+      </fieldset>
+    </div>
+    <div class="files" id="files">
+      <article class="file"><h3 data-t="n1h">сколько нас в машине.txt</h3><p data-t="n1p">Один. Два. Три. Четыре.
+На записи пять.</p></article>
+      <article class="file"><h3 data-t="n2h">тише.txt</h3><p data-t="n2p">Когда ты молчишь, я ухожу.
+Ненадолго.</p></article>
+      <article class="file"><h3 data-t="n3h">дом у озера.txt</h3><p data-t="n3p">Там темно.
+Я уже зашёл.</p></article>
+      <p class="none" data-t="none">Записок не будет. Сам он всё равно придёт.</p>
+    </div></div>
+  </section>
+
+  <section id="end" data-z="187 189.4" data-yaw="-.21" data-yaw-tall="0" data-pitch="-.01" data-pitch-tall="-.20">
+    <div class="hold"><div class="text">
+      <h2 id="endH" data-t="endH">Он был здесь с самого начала</h2>
+      <p id="endP" data-t="endP">Ты проехал мимо него на первом же экране.</p>
+      <blockquote data-t="endQ">Я был на плёнке раньше. Посмотри ещё раз.</blockquote>
+      <p class="acts"><button class="go" id="rewind" data-t="rewind">Перемотать</button></p>
+    </div>
+    <footer><p data-t="warn">В игре есть кровь, громкие звуки и внезапные испуги.</p><p data-t="credits">Звуки: Freesound (CC0). Деревья и текстуры: Poly Haven (CC0). Шрифт: PT Sans, ParaType.</p></footer></div>
+  </section>
+</main>
+
+<dialog id="trailer" aria-labelledby="trH">
+  <div class="tr">
+    <video id="video" playsinline preload="none" controls></video>
+    <div class="cover" id="cover"><h2 id="trH" data-t="trH">В трейлере кровь, рёв и мигающие помехи</h2><p data-t="trP">11 секунд. Лучше со звуком.</p><p class="acts"><button class="go" id="play" data-t="play">Включить</button></p></div>
+    <button class="plate close" id="close" data-t="close">Закрыть</button>
+  </div>
+</dialog>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
