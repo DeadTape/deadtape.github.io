@@ -7,7 +7,7 @@ let scene = null;
 const show = (el, on) => { el.hidden = !on; };
 
 // ---------- язык
-$$('[data-t]').forEach(e => { RU[e.dataset.t] ??= e.textContent; }); RU.spot = $('#spot').getAttribute('aria-label'); RU.tapesA = 'Кассеты'; RU.charge = 'Заряд';
+$$('[data-t]').forEach(e => { RU[e.dataset.t] ??= e.textContent; }); RU.spot = $('#spot').getAttribute('aria-label'); RU.tapesA = 'Кассеты'; RU.prev = 'Предыдущий кадр'; RU.next = 'Следующий кадр'; RU.charge = 'Заряд';
 let lang = 'ru'; try { lang = localStorage.lang || (/^(ru|kk|uk|be|ky|uz)/.test(navigator.language) ? 'ru' : 'en'); } catch { }
 const T = k => (lang === 'en' ? EN : RU)[k];
 function setLang(l, first) {
@@ -69,6 +69,13 @@ $('#play').onclick = () => { if (!video.src) video.src = 'video/trailer.mp4'; sh
 $('#close').onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
 dlg.onclose = () => { video.pause(); wind(); };
 
+// ---------- кадры из игры
+const view = $('#view'), shots = $$('.shot'); let at = 0;
+const frameAt = i => { at = (i + shots.length) % shots.length; const k = shots[at].dataset.shot; $('#viewI').src = `img/s_${k}.webp`; $('#viewI').alt = $('#viewT').textContent = T('s_' + k); };
+shots.forEach((b, i) => { b.onclick = () => { frameAt(i); view.showModal(); }; });
+$('#viewP').onclick = () => frameAt(at - 1); $('#viewN').onclick = () => frameAt(at + 1); $('#viewX').onclick = () => view.close(); view.onclick = e => { if (e.target === view) view.close(); };
+view.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); frameAt(at + d); } };
+
 // ---------- название кровью: карта времени говорит, когда проступает каждая точка
 const tc = $('#title'), tx = tc.getContext('2d'); let title = null, titleT = 0;
 async function drawTitle(now) {
@@ -103,10 +110,10 @@ function lights(dt, s) { if (!show_) return; show_.t += dt; let c = null; for (c
 let introDone = calm, ended = false, clockT = 0, t0 = 0, life = 0, cur = null;
 
 function frame(now) {
-  requestAnimationFrame(frame); const raw = (now - t0) / 1000 || .016, dt = Math.min(.1, raw); t0 = now; if (document.hidden || dlg.open) return; life += dt;
+  requestAnimationFrame(frame); const raw = (now - t0) / 1000 || .016, dt = Math.min(.1, raw); t0 = now; if (document.hidden || dlg.open || view.open) return; life += dt;
   if (title && titleT < 3.7) { titleT += dt; paintTitle(); }
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight, p = clamp(y / max), g = camera(y);
-  if ((clockT += dt) > .2) { clockT = 0; const m = 42 + Math.floor(p * 17), b = Math.round(23 - p * 19); $('#clock').textContent = '23:' + m; $('#pct').textContent = b + '%'; $('#charge').classList.toggle('low', b < 15); $('#charge').style.setProperty('--c', b / 100); }
+  if ((clockT += dt) > .2) { clockT = 0; document.body.classList.toggle('under', $$('.hold').some(h => { const r = h.getBoundingClientRect(); return r.top < -4 && r.bottom > 140; })); const m = 42 + Math.floor(p * 17), b = Math.round(23 - p * 19); $('#clock').textContent = '23:' + m; $('#pct').textContent = b + '%'; $('#charge').classList.toggle('low', b < 15); $('#charge').style.setProperty('--c', b / 100); }
   if (!scene) return;
   const s = scene.s, k = calm ? 1 : 1 - Math.exp(-dt * (mode === 'rewind' ? 30 : 5)); cur ??= { ...g }; const z0 = cur.z; for (const n in g) cur[n] += (g[n] - cur[n]) * k;
   Object.assign(s, { z: cur.z, yaw: cur.yaw, pitch: cur.pitch, side: cur.side, cab: clamp(cur.cab) }); s.vel += (clamp((cur.z - z0) / dt, -25, 25) - s.vel) * .2;

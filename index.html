@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Семейный Отпуск | Dead Tape</title>
-<meta name="description" content="Хоррор от первого лица про ночную дорогу в метель. Ты едешь к семье, а в лесу не спит медведь.">
+<meta name="description" content="Хоррор от первого лица про ночную дорогу в метель. Ты едешь к семье, а в лесу не спит медведь. Бесплатное демо для Mac.">
+<meta property="og:description" content="Хоррор от первого лица про ночную дорогу в метель. Бесплатное демо для Mac. / A first-person horror about a night drive through a blizzard. Free Mac demo."><meta property="og:url" content="https://deadtape.github.io/"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#131823">
 <meta property="og:title" content="Семейный Отпуск"><meta property="og:site_name" content="Dead Tape"><meta property="og:type" content="website"><meta property="og:image" content="https://deadtape.github.io/img/poster.jpg">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
@@ -29,11 +30,11 @@
   <section class="hero" id="top" data-z="0 5" data-pitch-tall="-.21">
     <div class="hold">
       <h1><canvas id="title" role="img" aria-label="Семейный Отпуск"></canvas><noscript><img src="img/title_ru.webp" alt="Семейный Отпуск" style="width:min(40rem,90%)"></noscript></h1>
-      <noscript><style>#title,.acts,.tools,.keys,.tapes{display:none!important}body::before{opacity:1!important}</style><p><a href="video/trailer.mp4">Трейлер / Trailer</a> (кровь, рёв, помехи / blood, roaring, static)</p></noscript>
+      <noscript><style>#title,.intro .acts .go:not(.calm),.tools,.keys,.tapes{display:none!important}body::before{opacity:1!important}</style><p><a href="video/trailer.mp4">Трейлер / Trailer</a> (кровь, рёв, помехи / blood, roaring, static)</p></noscript>
       <div class="intro" id="intro">
         <p class="lead" data-t="lead">Хоррор от первого лица про ночную дорогу в метель. Ты едешь к семье, а в лесу не спит медведь.</p>
-        <p class="acts"><button class="go" data-trailer data-t="watch">Смотреть трейлер</button></p>
-        <p class="small" data-t="status">Игра в разработке. Сначала выйдет на Mac, потом на Android.</p>
+        <p class="acts"><button class="go" data-trailer data-t="watch">Смотреть трейлер</button> <a class="go calm" href="#demo" data-t="getDemo">Скачать демо</a></p>
+        <p class="small" data-t="status">Демо v0.8.4 для Mac уже можно скачать. Версия для Android в планах.</p>
       </div>
       <div class="found" id="found" hidden tabindex="-1">
         <h2 data-t="foundH">Вот он</h2>
@@ -50,6 +51,20 @@
       <h2 data-t="rideH">Доехать до дома у озера раньше рассвета</h2>
       <p data-t="rideP1">Дорога расходится, и на каждой ветке он ведёт себя по-своему: ждёт, догоняет или просто стоит и смотрит. Его приманивают свет, мотор и шаги.</p>
       <p data-t="rideP2">Когда лес вдруг замолкает, он уже близко. А если поехать той же дорогой второй раз, он будет ждать в другом месте.</p>
+    </div></div>
+  </section>
+
+  <section id="roads" data-z="54 60" data-yaw=".05">
+    <div class="hold"><div class="text">
+      <h2 data-t="roadsH">Пять дорог. На каждой он убивает по-своему</h2>
+      <ol class="roads">
+        <li><b data-t="r1h">Дорога 1</b><span data-t="r1p">Мотор глохнет, а он идёт на каждый звук.</span></li>
+        <li><b data-t="r2h">Дорога 2</b><span data-t="r2p">Поперёк лежит сосна. Пока ты её тащишь, он уже у машины.</span></li>
+        <li><b data-t="r3h">Дорога 3</b><span data-t="r3p">Упавшая ель, горящий фонарь и ружьё охотника. Самого охотника нет.</span></li>
+        <li><b data-t="r4h">Дорога 4</b><span data-t="r4p">Он бежит рядом с дверью и не отстаёт даже на полном газу.</span></li>
+        <li><b data-t="r5h">Дорога 5</b><span data-t="r5p">В брошенной машине работает телевизор. Не поворачивайся к лесу спиной.</span></li>
+      </ol>
+      <p data-t="roadsP">Три дороги ведут к дому у озера, две к заброшенной деревне. Повернуть назад нельзя.</p>
     </div></div>
   </section>
 
@@ -104,6 +119,60 @@
     </div></div>
   </section>
 
+  <section id="shots" data-z="160 164">
+    <div class="hold"><div class="wide">
+      <h2 data-t="shotsH">Так это выглядит в игре</h2>
+      <p data-t="shotsP">Кадры сняты прямо из игры, без обработки. Всё, что ты видишь, снимает старая камера: на плёнке 31 декабря 1998 года, 23:41.</p>
+      <div class="shots">
+        <button class="shot" data-shot="drive"><img src="img/s_drive.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_drive">За рулём</span></button>
+        <button class="shot" data-shot="stop"><img src="img/s_stop.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_stop">Остановка с телевизором</span></button>
+        <button class="shot" data-shot="gun"><img src="img/s_gun.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_gun">Ружьё охотника</span></button>
+        <button class="shot" data-shot="porch"><img src="img/s_porch.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_porch">Дом у озера</span></button>
+        <button class="shot" data-shot="sign"><img src="img/s_sign.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_sign">Развилка</span></button>
+        <button class="shot" data-shot="tape"><img src="img/s_tape.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_tape">Чужая кассета на пне</span></button>
+        <button class="shot" data-shot="fir"><img src="img/s_fir.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_fir">Ёлка в лесу</span></button>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="demo" data-z="168 172">
+    <div class="hold"><div class="wide two">
+      <div class="col">
+        <h2 data-t="demoH">Скачай демо и попробуй доехать</h2>
+        <p data-t="demoP">Первая ночь целиком: пять дорог, медведь, радио, чужие кассеты и перемотка записи после смерти. Бесплатно, на русском и английском.</p>
+        <p class="acts"><a class="go" href="https://github.com/DeadTape/deadtape.github.io/releases/download/v0.8.4/FamilyVacation-0.8.4-mac.zip" data-t="demoB">Скачать для Mac, 212 МБ</a></p>
+        <p class="small" data-t="demoReq">Версия 0.8.4. Нужен Mac с чипом M1 или новее и macOS 12 или новее. Для Windows и телефонов версии пока нет.</p>
+        <p class="small" data-t="demoWarn">В игре много крови и жестокая сцена нападения. Детям не подходит.</p>
+      </div>
+      <div class="col cards">
+        <article class="card"><h3 data-t="openH">Как открыть</h3><ol><li data-t="open1">Распакуй архив и попробуй открыть игру.</li><li data-t="open2">Mac скажет, что не может её проверить: у нас нет платной подписи Apple. Нажми «Готово».</li><li data-t="open3">Открой Системные настройки → Конфиденциальность и безопасность и внизу нажми «Всё равно открыть».</li></ol></article>
+        <article class="card"><h3 data-t="keysH">Управление</h3><dl><dt>WASD</dt><dd data-t="k1">ехать и идти</dd><dt data-t="k2k">Мышь</dt><dd data-t="k2">смотреть</dd><dt>E</dt><dd data-t="k3">действие</dd><dt>F</dt><dd data-t="k4">фары и фонарик</dd><dt>R</dt><dd data-t="k5">перезарядить ружьё</dd><dt>Esc</dt><dd data-t="k6">пауза</dd></dl></article>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="news" data-z="176 179.5">
+    <div class="hold"><div class="wide two">
+      <div class="col">
+        <h2 data-t="newsH">Лес меняется с каждой версией</h2>
+        <ul class="news">
+          <li><b>0.8.4</b><span data-t="v4">Свой лес: три вида елей сделаны с нуля. Звуки машины, ружья, леса и плёнки теперь настоящие записи.</span></li>
+          <li><b>0.8.3</b><span data-t="v3">Новая машина семьи с живыми приборами и брошенные машины на дороге.</span></li>
+          <li><b>0.8.2</b><span data-t="v2">Замёрзшее озеро, жилой дом на берегу и заброшенная деревня.</span></li>
+          <li><b>0.8.1</b><span data-t="v1">Новый год в лесу: гирлянды, подарки и медведь в рваной шубе Деда Мороза. Включается сам с 15 декабря по 15 января.</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3 class="mid" data-t="nextH">Что дальше</h3>
+        <p data-t="nextP">Ночи со второй по пятую, четыре разных финала и комнаты в доме у озера. Потом версия для Android.</p>
+        <h3 class="mid" data-t="usH">Кто это делает</h3>
+        <p data-t="usP">Dead Tape делает игры без бюджета и без издателя. Медведь, машины, дома и ели нарисованы для этой игры, а код пишется вместе с Claude Code.</p>
+        <p data-t="otherP">Вторая наша игра, гонка DAIYAMONDO HORAIZON, пока в начале пути. Покажем, когда будет чем гордиться.</p>
+        <p><a class="link" href="https://github.com/DeadTape/deadtape.github.io/issues" data-t="bug">Нашёл ошибку? Напиши нам на GitHub</a></p>
+      </div>
+    </div></div>
+  </section>
+
   <section id="end" data-z="187 189.4" data-yaw="-.21" data-yaw-tall="0" data-pitch="-.01" data-pitch-tall="-.20">
     <div class="hold"><div class="text">
       <h2 id="endH" data-t="endH">Он был здесь с самого начала</h2>
@@ -111,7 +180,7 @@
       <blockquote data-t="endQ">Я был на плёнке раньше. Посмотри ещё раз.</blockquote>
       <p class="acts"><button class="go" id="rewind" data-t="rewind">Перемотать</button></p>
     </div>
-    <footer><p data-t="warn">В игре есть кровь, громкие звуки и внезапные испуги.</p><p data-t="credits">Звуки: Freesound (CC0). Деревья и текстуры: Poly Haven (CC0). Шрифт: PT Sans, ParaType.</p></footer></div>
+    <footer><p data-t="warn">В игре есть кровь, громкие звуки и внезапные испуги.</p><p data-t="credits">Звуки: Freesound (CC0). Текстуры, трава и камни в игре, деревья на сайте: Poly Haven (CC0). Шрифт: PT Sans, ParaType.</p></footer></div>
   </section>
 </main>
 
@@ -121,6 +190,9 @@
     <div class="cover" id="cover"><h2 id="trH" data-t="trH">В трейлере кровь, рёв и мигающие помехи</h2><p data-t="trP">11 секунд. Лучше со звуком.</p><p class="acts"><button class="go" id="play" data-t="play">Включить</button></p></div>
     <button class="plate close" id="close" data-t="close">Закрыть</button>
   </div>
+</dialog>
+<dialog id="view" aria-labelledby="viewT">
+  <figure class="big"><img id="viewI" alt=""><figcaption><button class="plate" id="viewP" data-a="prev" aria-label="Предыдущий кадр">←</button><span id="viewT"></span><button class="plate" id="viewN" data-a="next" aria-label="Следующий кадр">→</button><button class="plate" id="viewX" data-t="close">Закрыть</button></figcaption></figure>
 </dialog>
 <script type="module" src="js/site.js"></script>
 </body>
