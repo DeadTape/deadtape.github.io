@@ -7,7 +7,7 @@ let scene = null;
 const show = (el, on) => { el.hidden = !on; };
 
 // ---------- язык
-$$('[data-t]').forEach(e => { RU[e.dataset.t] ??= e.textContent; }); RU.spot = $('#spot').getAttribute('aria-label'); RU.tapesA = 'Кассеты'; RU.prev = 'Предыдущий кадр'; RU.next = 'Следующий кадр'; RU.charge = 'Заряд';
+$$('[data-t]').forEach(e => { RU[e.dataset.t] ??= e.textContent; }); RU.spot = $('#spot').getAttribute('aria-label'); RU.tapesA = 'Кассеты'; RU.railA = 'Игры и разделы'; RU.prev = 'Предыдущий кадр'; RU.next = 'Следующий кадр'; RU.charge = 'Заряд';
 let lang = 'ru'; try { lang = localStorage.lang || (/^(ru|kk|uk|be|ky|uz)/.test(navigator.language) ? 'ru' : 'en'); } catch { }
 const T = k => (lang === 'en' ? EN : RU)[k];
 function setLang(l, first) {

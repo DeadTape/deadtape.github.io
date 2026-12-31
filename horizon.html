@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DAIYAMONDO HORAIZON | Dead Tape</title>
+<meta name="description" content="Гонка по японской горной дороге. Машина мнётся там, куда пришёлся удар. Игра ещё делается, кадры уже можно посмотреть.">
+<meta name="theme-color" content="#0d0f13">
+<meta property="og:title" content="DAIYAMONDO HORAIZON"><meta property="og:site_name" content="Dead Tape"><meta property="og:type" content="website"><meta property="og:url" content="https://deadtape.github.io/horizon.html"><meta property="og:image" content="https://deadtape.github.io/img/hz_poster.jpg"><meta property="og:description" content="Гонка по японской горной дороге, ещё делается. / A Japanese mountain road racing game, in development."><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ptnarrow-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="img/hz_rain.webp" as="image">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/horizon.css">
+</head>
+<body class="hz">
+<a class="skip" href="#night" data-t="skip">К описанию игры</a>
+
+<header class="bar">
+  <a class="brand" href="./" lang="en">Dead Tape</a>
+  <div class="tools"><button class="plate" id="lang" lang="en">English</button></div>
+</header>
+<nav class="rail" data-a="railA" aria-label="Игры и разделы">
+  <a class="tab game" href="./"><img src="img/tab_fv.webp" alt="" width="48" height="48"><span><i><b data-t="railFv">Семейный Отпуск</b><small data-t="railFvS">Хоррор, демо для Mac</small></i></span></a>
+  <a class="tab game" href="horizon.html" aria-current="page"><img src="img/tab_hz.webp" alt="" width="48" height="48"><span><i><b lang="en">DAIYAMONDO HORAIZON</b><small data-t="railHzS">Гонка, ещё делается</small></i></span></a>
+  <a class="tab game" href="train.html"><img src="img/tab_nt.webp" alt="" width="48" height="48"><span><i><b data-t="railNt">Ночной Поезд 2</b><small data-t="railNtS">Хоррор, ещё делается</small></i></span></a>
+  <hr>
+  <a class="tab" href="#night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.500 14.500A7.500 7.500 0 0 1 9.500 5.500a7.500 7.500 0 1 0 9 9z"/></svg><span><i><b data-t="railNight">День и ночь</b></i></span></a>
+  <a class="tab" href="#bones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 16.500 7 9.500h8l5.500 7zM7 9.500l3.500 7L15 9.500l1 7M3.500 16.500h17"/></svg><span><i><b data-t="railBones">Скелет машины</b></i></span></a>
+  <a class="tab" href="#shots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 15l4.5-4 3.5 3 3-2.5 5 4.5"/><circle cx="15.5" cy="9.3" r="1.2"/></svg><span><i><b data-t="railShots">Кадры из игры</b></i></span></a>
+  <a class="tab" href="#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8.500 9h7M8.500 12.300h7M8.500 15.600h4"/></svg><span><i><b data-t="railNext">Что дальше</b></i></span></a>
+</nav>
+
+<main>
+  <section class="first" id="top">
+    <img class="bg" src="img/hz_rain.webp" alt="" width="1920" height="1200" fetchpriority="high">
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <div class="say">
+      <h1 lang="en">DAIYAMONDO HORAIZON</h1>
+      <p class="lead" data-t="lead">Гонка по японской горной дороге. Машина мнётся там, куда пришёлся удар, а мокрый асфальт держит хуже сухого.</p>
+      <p class="acts"><a class="go" href="#shots" data-t="see">Смотреть кадры</a></p>
+      <p class="small" data-t="status">Игра ещё делается, скачать её пока нельзя. Всё на этой странице снято в самой игре.</p>
+    </div>
+  </section>
+
+  <section class="block" id="night">
+    <div class="head"><h2 data-t="nightH">Потяни, и наступит ночь</h2><p data-t="nightP">Одно и то же место в фоторежиме. Днём видно горы, ночью остаётся только то, что достают фары.</p></div>
+    <div class="wipe" data-from="4" style="aspect-ratio:1600/1000">
+        <img src="img/hz_night.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><img class="over" src="img/hz_day.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+        <span class="plate at" data-t="nightT">Ночь</span><span class="plate bt" data-t="day">День</span><i class="grip" aria-hidden="true"></i>
+        <input type="range" min="0" max="100" step="0.5" value="50" data-a="nightA" aria-label="Граница между днём и ночью">
+      </div>
+  </section>
+
+  <section class="block pair" id="bones">
+    <div class="head"><h2 data-t="bonesH">Под кузовом настоящий скелет</h2><p data-t="bonesP">Машина держится на сетке из точек и балок. После удара балки гнутся и рвутся, и кузов мнётся вместе с ними.</p>
+      <ul class="legend"><li class="ok" data-t="lOk">целая балка</li><li class="bent" data-t="lBent">погнулась</li><li class="torn" data-t="lTorn">оторвалась</li></ul>
+      <p data-t="bonesK">В игре скелет включается клавишей X, а починить машину можно на E.</p></div>
+    <div class="wipe" style="aspect-ratio:1400/1028">
+        <img src="img/hz_body.webp" alt="" width="1400" height="1028" loading="lazy" decoding="async"><img class="over" src="img/hz_bones.webp" alt="" width="1400" height="1028" loading="lazy" decoding="async">
+        <span class="plate at" data-t="body">Кузов</span><span class="plate bt" data-t="bonesT">Скелет</span><i class="grip" aria-hidden="true"></i>
+        <input type="range" min="0" max="100" step="0.5" value="50" data-a="bonesA" aria-label="Граница между кузовом и скелетом">
+      </div>
+  </section>
+
+  <section class="cabin" id="cabin">
+    <img class="bg" src="img/hz_cabin.webp" alt="" width="2000" height="1250" loading="lazy" decoding="async">
+    <div class="head"><h2 data-t="cabH">В зеркалах видно то, что позади</h2><p data-t="cabP">Стрелки показывают настоящие скорость и обороты, на экране карта трассы. Кроме салона есть ещё четыре камеры, они переключаются на C.</p></div>
+  </section>
+
+  <section class="block" id="shots">
+    <div class="head"><h2 data-t="shotsH">Горы, деревня и мокрая дорога</h2></div>
+    <div class="shots">
+      <button class="shot" data-shot="hz_drive"><img src="img/s_hz_drive.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_hz_drive">На дороге</span></button>
+      <button class="shot" data-shot="hz_crash"><img src="img/s_hz_crash.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_hz_crash">После удара о стену</span></button>
+      <button class="shot" data-shot="hz_pass"><img src="img/s_hz_pass.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_hz_pass">Серпантин</span></button>
+      <button class="shot" data-shot="hz_paint"><img src="img/s_hz_paint.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_hz_paint">Отражения на кузове</span></button>
+      <button class="shot" data-shot="hz_track"><img src="img/s_hz_track.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_hz_track">Трасса сверху</span></button>
+      <button class="shot" data-shot="hz_dash"><img src="img/s_hz_dash.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_hz_dash">Салон ночью</span></button>
+      <button class="shot" data-shot="hz_wet"><img src="img/s_hz_wet.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_hz_wet">Дождь ночью</span></button>
+    </div>
+  </section>
+
+  <section class="block two" id="news">
+    <div class="col"><h2 data-t="nowH">Что уже работает</h2><ul class="plain" data-list><li data-t="now1">Одна трасса в горах и одна машина.</li><li data-t="now2">Поломки, вмятины и починка.</li><li data-t="now3">День, ночь и дождь.</li><li data-t="now4">Пять камер, живые зеркала и фоторежим.</li></ul></div>
+    <div class="col"><h2 data-t="nextH">Что дальше</h2><ul class="plain"><li data-t="next1">Гараж, где в машине можно поменять всё.</li><li data-t="next2">Четыре времени года и погода, которая меняется сама.</li></ul><p data-t="nextP">Когда можно будет скачать, напишем здесь. А пока поиграй в наш хоррор, у него уже есть демо.</p><p class="acts"><a class="go calm" href="./#demo" data-t="toFv">Демо «Семейного Отпуска»</a></p></div>
+  </section>
+</main>
+<footer><p data-t="own">Машину, дорогу и горы мы сделали сами в Blender. Звуки: Freesound (CC0). Шрифт: PT Sans, ParaType.</p></footer>
+
+<dialog id="view" aria-labelledby="viewT">
+  <figure class="big"><img id="viewI" alt=""><figcaption><button class="plate" id="viewP" data-a="prev" aria-label="Предыдущий кадр">←</button><span id="viewT"></span><button class="plate" id="viewN" data-a="next" aria-label="Следующий кадр">→</button><button class="plate" id="viewX" data-t="close">Закрыть</button></figcaption></figure>
+</dialog>
+<script type="module" src="js/horizon.js"></script>
+</body>
+</html>

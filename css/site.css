@@ -198,3 +198,27 @@ dialog::backdrop { background: rgb(4 5 9 / .9); }
 @media (max-width: 360px) { .charge span { position: absolute; clip-path: inset(50%); } .plate { padding: 0 .65em; } .hold { padding-top: 7.6rem; } }
 @media (max-height: 640px) and (orientation: landscape) { h2 { font-size: 1.9rem; } .hold { padding-top: 4.6rem; padding-bottom: 1rem; } h1 canvas { width: 62svh; } .sub { min-height: 1.5em; } .dial { height: 2.4rem; } .tr { width: min(92vw, 34rem); aspect-ratio: auto; height: 92svh; } .cover h2 { font-size: 1.6rem; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition-duration: .01s !important; } }
+
+/* вкладки слева: видна картинка, а под мышкой вкладка раскрывается и показывает название */
+.rail { position: fixed; z-index: 7; left: max(.7rem, env(safe-area-inset-left)); top: 50%; transform: translateY(-50%); display: grid; gap: .45rem; justify-items: start; pointer-events: none; }
+.rail hr { width: 1.5rem; margin: .2rem 0 .2rem .8rem; border: 0; border-top: 2px solid rgb(226 221 210 / .35); }
+.tab { pointer-events: auto; display: grid; grid-template-columns: 3.1rem 0fr; align-items: center; height: 3.1rem; border-radius: 10px; overflow: hidden; color: var(--snow); text-decoration: none; background: rgb(10 13 20 / .72); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); transition: grid-template-columns .32s cubic-bezier(.2, .8, .2, 1), background .2s; }
+.tab img { width: 3.1rem; height: 3.1rem; object-fit: cover; display: block; }
+.tab svg { width: 1.6rem; height: 1.6rem; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.tab span { min-width: 0; overflow: hidden; }
+.tab i { display: grid; gap: .22rem; padding: 0 1.1rem 0 .8rem; font-style: normal; white-space: nowrap; line-height: 1; opacity: 0; transition: opacity .2s; }
+.tab small { font-size: .84rem; color: #c3c7d0; }
+.tab:hover, .tab:focus-visible { grid-template-columns: 3.1rem 1fr; background: rgb(20 24 34 / .96); }
+.tab:hover i, .tab:focus-visible i { opacity: 1; transition-delay: .08s; }
+.tab[aria-current] { box-shadow: 0 0 0 2px var(--amber); }
+@media (min-width: 861px) and (orientation: landscape) and (hover: hover) { :root { --edge: clamp(5.2rem, 6.5vw, 6.5rem); } .bar { left: max(1.1rem, env(safe-area-inset-left)); right: 1.6rem; } }
+/* на телефоне мышки нет: обе игры подписаны и лежат внизу экрана */
+@media (max-width: 860px), (orientation: portrait), (hover: none) {
+  .rail { left: 0; right: 0; top: auto; bottom: 0; transform: none; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: stretch; gap: .3rem; padding: .4rem .4rem max(.4rem, env(safe-area-inset-bottom)); background: rgb(9 12 19 / .95); pointer-events: auto; }
+  .rail hr, .rail .tab:not(.game) { display: none; }
+  .tab, .tab:hover, .tab:focus-visible { grid-template-columns: 2.1rem 1fr; height: 2.6rem; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; } .tab img { width: 2.1rem; height: 2.1rem; border-radius: 7px; margin-left: .2rem; }
+  .tab i { opacity: 1; padding: 0 0 0 .5rem; font: 700 .9rem/1 PTN, "PT Sans Narrow", sans-serif; white-space: normal; } .tab small { display: none; }
+  .tab[aria-current] { background: rgb(58 67 88 / .75); box-shadow: none; }
+  .hold, #notes .hold { padding-bottom: calc(4.4rem + env(safe-area-inset-bottom)); } #end .hold { padding-bottom: 12rem; } #end footer { bottom: calc(4rem + env(safe-area-inset-bottom)); }
+  .hint { bottom: calc(4rem + env(safe-area-inset-bottom)); } body.hz { padding-bottom: 3.6rem; }
+}

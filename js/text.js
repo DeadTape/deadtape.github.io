@@ -1,5 +1,6 @@
 // Английские тексты. Русские стоят прямо в index.html и берутся оттуда.
 export const EN = {
+  railA: 'Games and sections', railFv: 'Family Vacation', railFvS: 'Horror, Mac demo out now', railHzS: 'Racing game, in development', railShots: 'Screenshots', railDemo: 'Get the demo', railNews: 'News', railNt: 'Night Train 2', railNtS: 'Horror, in development', otherL: 'The racing game page', otherT: 'The train game page',
   title: 'Family Vacation', skip: 'Skip to the game', place: 'Winter forest', charge: 'Battery', soundOff: 'Turn sound on', soundOn: 'Turn sound off',
   lead: 'A first-person horror about a night drive through a blizzard. You are on your way to your family, and the bear in the forest is not asleep.',
   watch: 'Watch the trailer', status: 'The v0.8.4 demo for Mac is out now. An Android version is planned.', getDemo: 'Get the demo',
@@ -18,7 +19,7 @@ export const EN = {
   keysH: 'Controls', k1: 'drive and walk', k2k: 'Mouse', k2: 'look around', k3: 'action', k4: 'headlights and flashlight', k5: 'reload the shotgun', k6: 'pause',
   newsH: 'The forest changes with every version', v4: 'Our own forest: three kinds of firs made from scratch. The car, shotgun, forest and tape now use real recordings.', v3: 'A new family car with working gauges, and abandoned cars on the road.', v2: 'A frozen lake, a lived-in house on the shore and an abandoned village.', v1: 'New Year in the forest: string lights, presents and the bear in a torn Santa coat. Turns on by itself from December 15 to January 15.',
   nextH: 'What comes next', nextP: 'Nights two to five, four different endings and rooms inside the house by the lake. After that, an Android version.', usH: 'Who makes this', usP: 'Dead Tape makes games with no budget and no publisher. The bear, the cars, the houses and the firs were made for this game, and the code is written together with Claude Code.',
-  otherP: 'Our second game, the racing game DAIYAMONDO HORAIZON, is at an early stage. We will show it when there is something to be proud of.', bug: 'Found a bug? Tell us on GitHub',
+  otherP: 'We are also making a racing game, DAIYAMONDO HORAIZON, and a horror game, Night Train 2. You can\'t download them yet, but you can already take a look.', bug: 'Found a bug? Tell us on GitHub',
   radioH: 'Mom is talking on the radio. Sometimes it is no longer her', radioP: 'On the family channel she tells you how to survive. He speaks on the same frequency.',
   north: 'North Radio', home: 'Family channel', who: 'Who was that?', mom: 'Mom', notMom: 'Not Mom',
   tapesH: 'See a television playing by the road? Do not leave your car', tapesP: 'That is what the announcer says. But the television plays the tapes of those who drove here before you.', tape: 'Tape', tapesA: 'Tapes',

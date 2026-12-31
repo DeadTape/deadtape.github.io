@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ночной Поезд 2 | Dead Tape</title>
+<meta name="description" content="Хоррор в поезде 1987 года. Ты проводница: проверяешь билеты и ищешь среди пассажиров подменышей. Игра ещё делается.">
+<meta name="theme-color" content="#0c0706">
+<meta property="og:title" content="Ночной Поезд 2: Вагон без номера"><meta property="og:site_name" content="Dead Tape"><meta property="og:type" content="website"><meta property="og:url" content="https://deadtape.github.io/train.html"><meta property="og:image" content="https://deadtape.github.io/img/nt_poster.jpg"><meta property="og:description" content="Хоррор в поезде 1987 года, ещё делается. / A horror game on a 1987 train, in development."><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ptnarrow-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="img/nt_hero.webp" as="image">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/horizon.css">
+<link rel="stylesheet" href="css/train.css">
+</head>
+<body class="hz nt">
+<a class="skip" href="#check" data-t="skip">К описанию игры</a>
+
+<header class="bar">
+  <a class="brand" href="./" lang="en">Dead Tape</a>
+  <div class="tools"><button class="plate" id="lang" lang="en">English</button></div>
+</header>
+<nav class="rail" data-a="railA" aria-label="Игры и разделы">
+  <a class="tab game" href="./"><img src="img/tab_fv.webp" alt="" width="48" height="48"><span><i><b data-t="railFv">Семейный Отпуск</b><small data-t="railFvS">Хоррор, демо для Mac</small></i></span></a>
+  <a class="tab game" href="horizon.html"><img src="img/tab_hz.webp" alt="" width="48" height="48"><span><i><b lang="en">DAIYAMONDO HORAIZON</b><small data-t="railHzS">Гонка, ещё делается</small></i></span></a>
+  <a class="tab game" href="train.html" aria-current="page"><img src="img/tab_nt.webp" alt="" width="48" height="48"><span><i><b data-t="railNt">Ночной Поезд 2</b><small data-t="railNtS">Хоррор, ещё делается</small></i></span></a>
+  <hr>
+  <a class="tab" href="#light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h6l1.500 9h-9zM8 20h8M9.500 8a2.500 3 0 0 1 5 0M12 11.500v3"/></svg><span><i><b data-t="railLight">Свет фонаря</b></i></span></a>
+  <a class="tab" href="#check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v3.500a1.500 1.500 0 0 0 0 3V17H4v-3.500a1.500 1.500 0 0 0 0-3zM9 10.500h6M9 13.500h4"/></svg><span><i><b data-t="railCheck">Проверить билеты</b></i></span></a>
+  <a class="tab" href="#two"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.500"/><path d="M12 7.500V12l3 2"/></svg><span><i><b data-t="railTwo">Два времени</b></i></span></a>
+  <a class="tab" href="#shots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 15l4.5-4 3.5 3 3-2.5 5 4.5"/><circle cx="15.5" cy="9.3" r="1.2"/></svg><span><i><b data-t="railShots">Кадры из игры</b></i></span></a>
+  <a class="tab" href="#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8.500 9h7M8.500 12.300h7M8.500 15.600h4"/></svg><span><i><b data-t="railNext">Что дальше</b></i></span></a>
+</nav>
+
+<main>
+  <section class="first" id="top">
+    <img class="bg" src="img/nt_hero.webp" alt="" width="1920" height="1080" fetchpriority="high">
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="say">
+      <h1><span data-t="h1">Ночной Поезд 2</span><small data-t="sub">Вагон без номера</small></h1>
+      <p class="lead" data-t="lead">1987 год, поезд №87 идёт к крушению. Ты проводница. Проверяй билеты, ищи пропавшего мужа и не верь каждому пассажиру.</p>
+      <p class="acts"><a class="go" href="#check" data-t="play">Проверить билеты</a></p>
+      <p class="small" data-t="status">Игра ещё делается, скачать её пока нельзя. Картинки на этой странице сняты в самой игре и немного осветлены.</p>
+    </div>
+  </section>
+
+  <section class="block pair" id="light">
+    <div class="head"><h2 data-t="lightH">Подними фонарь, и станет видно тень</h2><p data-t="lightP">Фонарь у тебя один. Внизу он светит под ноги, а поднятый показывает лицо и стену за спиной.</p><p data-t="lightQ">У живого человека тень есть. У подменыша её может не быть.</p></div>
+    <div class="wipe" style="aspect-ratio:1230/952">
+        <img src="img/nt_down.webp" alt="" width="1230" height="952" loading="lazy" decoding="async"><img class="over" src="img/nt_up.webp" alt="" width="1230" height="952" loading="lazy" decoding="async">
+        <span class="plate at" data-t="down">Фонарь внизу</span><span class="plate bt" data-t="up">Фонарь поднят</span><i class="grip" aria-hidden="true"></i>
+        <input type="range" min="0" max="100" step="0.5" value="50" data-a="lightA" aria-label="Граница между опущенным и поднятым фонарём">
+    </div>
+  </section>
+
+  <section class="block" id="check">
+    <div class="head"><h2 data-t="checkH">Кто-то в этом вагоне не человек</h2><p data-t="checkP">У каждого подменыша есть одна ошибка. Проверь пассажира любыми способами и реши, пробивать ли билет.</p></div>
+    <div class="desk">
+      <img id="face" src="img/nt_sokolova.webp" alt="" width="930" height="952">
+      <div class="side">
+        <p id="count"></p>
+        <p id="hi"></p>
+        <div class="ways" role="group" data-a="waysA" aria-label="Способы проверки">
+          <button class="plate" data-way="ticket" aria-pressed="false" data-t="w1">Билет</button>
+          <button class="plate" data-way="book" aria-pressed="false" data-t="w2">Журнал</button>
+          <button class="plate" data-way="light" aria-pressed="false" data-t="w3">Посветить</button>
+          <button class="plate" data-way="ask" aria-pressed="false" data-t="w4">Спросить</button>
+          <button class="plate" data-way="hand" aria-pressed="false" data-t="w5">Взять за руку</button>
+        </div>
+        <div class="paper" id="paper" aria-live="polite"></div>
+        <p class="acts" id="act"><button class="go" id="yes" data-t="yes">Пробить билет</button><button class="go calm" id="no" data-t="no">Не пробивать</button></p>
+        <div id="res" aria-live="polite" hidden><p id="said"></p><p id="sum"></p><button class="go" id="more"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hall" id="two">
+    <img class="bg" src="img/nt_hall.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+    <div class="head"><h2 data-t="twoH">Один вагон, два времени</h2>
+      <h3 data-t="y1">1987</h3><p data-t="y1p">Проводница Катя обходит вагоны, сверяет билеты с журналом и ищет мужа.</p>
+      <h3 data-t="y2">Сейчас</h3><p data-t="y2p">Герой первой части стоит у двери того же вагона. Времени хватает на одну проверку: документы, внешность или вопросы.</p></div>
+  </section>
+
+  <section class="block" id="shots">
+    <div class="head"><h2 data-t="shotsH">Свет достаёт всего на пару шагов</h2></div>
+    <div class="shots">
+      <button class="shot" data-shot="nt_kupe"><img src="img/s_nt_kupe.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_nt_kupe">Купе на двоих</span></button>
+      <button class="shot" data-shot="nt_gangway"><img src="img/s_nt_gangway.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_nt_gangway">Между вагонами</span></button>
+      <button class="shot" data-shot="nt_aisle"><img src="img/s_nt_aisle.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_nt_aisle">Плацкарт</span></button>
+      <button class="shot" data-shot="nt_check"><img src="img/s_nt_check.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_nt_check">Проверка билета</span></button>
+      <button class="shot" data-shot="nt_empty"><img src="img/s_nt_empty.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_nt_empty">Пустое купе</span></button>
+      <button class="shot" data-shot="nt_katya"><img src="img/s_nt_katya.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_nt_katya">Купе проводницы</span></button>
+      <button class="shot" data-shot="nt_last"><img src="img/s_nt_last.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span data-t="s_nt_last">Последняя дверь</span></button>
+    </div>
+  </section>
+
+  <section class="block two" id="news">
+    <div class="col"><h2 data-t="nowH">Что уже работает</h2><ul class="plain"><li data-t="now1">Поезд можно пройти из конца в конец.</li><li data-t="now2">Девятнадцать пассажиров, и среди них подменыши.</li><li data-t="now3">Проверка билетов в 1987 году и гостей у двери сейчас.</li></ul></div>
+    <div class="col"><h2 data-t="nextH">Что дальше</h2><ul class="plain"><li data-t="next1">Погони и прятки.</li><li data-t="next2">История по главам и три концовки.</li><li data-t="next3">Голоса на русском и английском.</li></ul><p data-t="nextP">Когда можно будет скачать, напишем здесь. А пока поиграй в другой наш хоррор, у него уже есть демо.</p><p class="acts"><a class="go calm" href="./#demo" data-t="toFv">Демо «Семейного Отпуска»</a></p></div>
+  </section>
+</main>
+<footer><p data-t="own">Вагоны мы сделали сами в Blender. Люди: MakeHuman (CC0). Текстуры: Poly Haven (CC0). Шрифт: PT Sans, ParaType.</p></footer>
+
+<dialog id="view" aria-labelledby="viewT">
+  <figure class="big"><img id="viewI" alt=""><figcaption><button class="plate" id="viewP" data-a="prev" aria-label="Предыдущий кадр">←</button><span id="viewT"></span><button class="plate" id="viewN" data-a="next" aria-label="Следующий кадр">→</button><button class="plate" id="viewX" data-t="close">Закрыть</button></figcaption></figure>
+</dialog>
+<script type="module" src="js/train.js"></script>
+</body>
+</html>
