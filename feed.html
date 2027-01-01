@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Лента | Dead Tape</title>
+<meta name="description" content="Видео, кадры и новости игр Dead Tape и других авторов.">
+<meta name="theme-color" content="#0a0c12">
+<meta property="og:title" content="Лента Dead Tape"><meta property="og:type" content="website"><meta property="og:url" content="https://deadtape.github.io/feed.html"><meta property="og:image" content="https://deadtape.github.io/img/poster.jpg"><meta property="og:description" content="Видео, кадры и новости игр. / Game videos, frames and news."><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ptnarrow-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/feed.css">
+</head>
+<body class="fd">
+<header class="bar">
+  <a class="brand" href="./" lang="en">Dead Tape</a>
+  <div class="tools"><button class="plate add" id="add" data-t="add" hidden>Выложить</button><button class="plate" id="me" hidden></button><button class="plate" id="sound"></button><button class="plate" id="lang" lang="en">English</button></div>
+</header>
+<nav class="rail" data-a="railA" aria-label="Игры и разделы">
+  <a class="tab game" href="./"><img src="img/tab_fv.webp" alt="" width="48" height="48"><span><i><b data-t="railFv">Семейный Отпуск</b><small data-t="railFvS">Хоррор, демо для Mac</small></i></span></a>
+  <a class="tab game" href="horizon.html"><img src="img/tab_hz.webp" alt="" width="48" height="48"><span><i><b lang="en">DAIYAMONDO HORAIZON</b><small data-t="railHzS">Гонка, ещё делается</small></i></span></a>
+  <a class="tab game" href="train.html"><img src="img/tab_nt.webp" alt="" width="48" height="48"><span><i><b data-t="railNt">Ночной Поезд 2</b><small data-t="railNtS">Хоррор, ещё делается</small></i></span></a>
+  <a class="tab game feed" href="feed.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16H7zM3.500 7v10M20.500 7v10M10.800 9.500v5l4-2.500z"/></svg><span><i><b data-t="railFeed">Лента</b><small data-t="railFeedS">Видео, кадры и новости</small></i></span></a>
+</nav>
+<main id="feed" tabindex="-1" data-a="feedA" aria-label="Лента"><noscript><p class="nojs">Для ленты нужен JavaScript.</p></noscript></main>
+
+<dialog id="gate" class="box" aria-labelledby="gateH"><h2 id="gateH" data-t="gateH">Лента</h2><p data-t="gateP">Здесь есть кровь, громкие звуки и мигающие кадры.</p><p class="acts"><button class="go" id="loud" data-t="loud">Смотреть со звуком</button><button class="go calm" id="quiet" data-t="quiet">Без звука</button></p></dialog>
+<dialog id="box" class="box" aria-labelledby="boxH"><button class="plate shut" id="shut" data-t="close">Закрыть</button><div id="boxIn"></div></dialog>
+<p id="toast" class="plate" role="status" hidden></p>
+<script type="module" src="js/feed.js"></script>
+</body>
+</html>

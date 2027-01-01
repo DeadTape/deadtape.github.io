@@ -214,11 +214,12 @@ dialog::backdrop { background: rgb(4 5 9 / .9); }
 @media (min-width: 861px) and (orientation: landscape) and (hover: hover) { :root { --edge: clamp(5.2rem, 6.5vw, 6.5rem); } .bar { left: max(1.1rem, env(safe-area-inset-left)); right: 1.6rem; } }
 /* на телефоне мышки нет: обе игры подписаны и лежат внизу экрана */
 @media (max-width: 860px), (orientation: portrait), (hover: none) {
-  .rail { left: 0; right: 0; top: auto; bottom: 0; transform: none; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: stretch; gap: .3rem; padding: .4rem .4rem max(.4rem, env(safe-area-inset-bottom)); background: rgb(9 12 19 / .95); pointer-events: auto; }
+  .rail { left: 0; right: 0; top: auto; bottom: 0; transform: none; grid-template-columns: repeat(3, minmax(0, 1fr)) 3.4rem; justify-items: stretch; gap: .3rem; padding: .4rem .4rem max(.4rem, env(safe-area-inset-bottom)); background: rgb(9 12 19 / .95); pointer-events: auto; }
   .rail hr, .rail .tab:not(.game) { display: none; }
   .tab, .tab:hover, .tab:focus-visible { grid-template-columns: 2.1rem 1fr; height: 2.6rem; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; } .tab img { width: 2.1rem; height: 2.1rem; border-radius: 7px; margin-left: .2rem; }
-  .tab i { opacity: 1; padding: 0 0 0 .5rem; font: 700 .9rem/1 PTN, "PT Sans Narrow", sans-serif; white-space: normal; } .tab small { display: none; }
+  .tab i { opacity: 1; padding: 0 0 0 .5rem; font: 700 .9rem/1 PTN, "PT Sans Narrow", sans-serif; white-space: normal; } .tab small { display: none; } .tab.game i { padding-left: .3rem; font-size: clamp(.66rem, 3.1vw, .9rem); }
   .tab[aria-current] { background: rgb(58 67 88 / .75); box-shadow: none; }
+  .tab.feed, .tab.feed:hover, .tab.feed:focus-visible { grid-template-columns: 1fr; grid-template-rows: 1.5rem auto; align-content: center; } .tab.feed svg { width: 1.4rem; height: 1.4rem; } .tab.feed i { padding: 0; text-align: center; font-size: .78rem; }
   .hold, #notes .hold { padding-bottom: calc(4.4rem + env(safe-area-inset-bottom)); } #end .hold { padding-bottom: 12rem; } #end footer { bottom: calc(4rem + env(safe-area-inset-bottom)); }
   .hint { bottom: calc(4rem + env(safe-area-inset-bottom)); } body.hz { padding-bottom: 3.6rem; }
 }

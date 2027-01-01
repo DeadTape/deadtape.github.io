@@ -1,6 +1,6 @@
 // общее для страниц игр: язык, кадры, вкладки
 export const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const COMMON = { railA: 'Games and sections', railFv: 'Family Vacation', railFvS: 'Horror, Mac demo out now', railHzS: 'Racing game, in development', railNt: 'Night Train 2', railNtS: 'Horror, in development', skip: 'Skip to the game', railShots: 'Screenshots', railNext: 'What comes next', prev: 'Previous frame', next: 'Next frame', close: 'Close', nowH: 'What already works', nextH: 'What comes next', see: 'See the screenshots', toFv: 'Family Vacation demo' };
+const COMMON = { railA: 'Games and sections', railFeed: 'Feed', railFeedS: 'Videos, frames and news', railFv: 'Family Vacation', railFvS: 'Horror, Mac demo out now', railHzS: 'Racing game, in development', railNt: 'Night Train 2', railNtS: 'Horror, in development', skip: 'Skip to the game', railShots: 'Screenshots', railNext: 'What comes next', prev: 'Previous frame', next: 'Next frame', close: 'Close', nowH: 'What already works', nextH: 'What comes next', see: 'See the screenshots', toFv: 'Family Vacation demo' };
 let lang = 'ru'; try { lang = localStorage.lang || (/^(ru|kk|uk|be|ky|uz)/.test(navigator.language) ? 'ru' : 'en'); } catch { }
 export const isEn = () => lang === 'en';
 
@@ -14,6 +14,7 @@ export function setup(en, onLang) {
   }
   $('#lang').onclick = () => setLang(lang === 'ru' ? 'en' : 'ru'); setLang(lang);
 
+  if (!$('#view')) return; // в ленте просмотр кадров свой
   const view = $('#view'), shots = $$('.shot'); let at = 0;
   const go = i => { at = (i + shots.length) % shots.length; const k = shots[at].dataset.shot; $('#viewI').src = `img/s_${k}.webp`; $('#viewI').alt = $('#viewT').textContent = T('s_' + k); };
   shots.forEach((b, i) => { b.onclick = () => { go(i); view.showModal(); }; });

@@ -1,6 +1,6 @@
 // Английские тексты. Русские стоят прямо в index.html и берутся оттуда.
 export const EN = {
-  railA: 'Games and sections', railFv: 'Family Vacation', railFvS: 'Horror, Mac demo out now', railHzS: 'Racing game, in development', railShots: 'Screenshots', railDemo: 'Get the demo', railNews: 'News', railNt: 'Night Train 2', railNtS: 'Horror, in development', otherL: 'The racing game page', otherT: 'The train game page',
+  railA: 'Games and sections', railFeed: 'Feed', railFeedS: 'Videos, frames and news', railFv: 'Family Vacation', railFvS: 'Horror, Mac demo out now', railHzS: 'Racing game, in development', railShots: 'Screenshots', railDemo: 'Get the demo', railNews: 'News', railNt: 'Night Train 2', railNtS: 'Horror, in development', otherL: 'The racing game page', otherT: 'The train game page',
   title: 'Family Vacation', skip: 'Skip to the game', place: 'Winter forest', charge: 'Battery', soundOff: 'Turn sound on', soundOn: 'Turn sound off',
   lead: 'A first-person horror about a night drive through a blizzard. You are on your way to your family, and the bear in the forest is not asleep.',
   watch: 'Watch the trailer', status: 'The v0.8.4 demo for Mac is out now. An Android version is planned.', getDemo: 'Get the demo',
